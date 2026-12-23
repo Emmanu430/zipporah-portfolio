@@ -1,0 +1,31 @@
+---
+import { render } from 'astro:content';
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+<article>
+    <h2>{post.data.title}</h2>
+    <p>{post.data.date.toDateString()}</p>
+    <Content />
+</article>
+
+<style>
+    article{
+        background-color: var(--color-cream);
+        border-left: 4px solid var(--color-grounding);
+        padding: 16px 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+    }
+    h2::before{
+        content: "";
+        display: inline-block;
+        height: 10px;
+        width: 10px;  
+        border-radius: 50%;
+        background-color: var(--color-accent);
+        border: 3px solid var(--color-grounding);
+        margin-right: 8px;
+    }
+</style>

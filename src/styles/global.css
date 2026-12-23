@@ -1,0 +1,34 @@
+
+:root {
+  /* Primary colors */
+    --color-background: #F3DDDF;
+    --color-surface: #E8B8BC;
+
+    /* Text colors */
+    --color-text: #2B2320;
+
+    /* Accent colors */
+    --color-accent: #C4586B;
+    --color-grounding: #3A2A22;
+
+    /* Neutral */
+    --color-cream: #FAF6F2;
+}
+
+body{
+  margin: 0;
+  padding: 0;
+	background-color: var(--color-background);
+}
+h1 {
+	color: var(--color-text);
+}
+
+main{
+  padding: 5px;
+}
+
+li{
+  list-style-type: none;
+  /* margin-bottom: 10px; */
+}

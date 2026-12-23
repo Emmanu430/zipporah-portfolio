@@ -1,0 +1,27 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import DevlogEntry from "../components/DevlogEntry.astro";
+const devlog = await getCollection("devlog");
+devlog.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<BaseLayout>
+	<h1>Development Log</h1>
+	<ul>
+		{devlog.map((post) => (
+            <li>
+			    <DevlogEntry post={post} />
+            </li>
+		))}
+	</ul>
+</BaseLayout>
+
+<style>
+    ul{
+        padding: 0;
+        margin: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+    </style>
