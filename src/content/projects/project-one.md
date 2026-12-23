@@ -1,0 +1,18 @@
+---
+title: My first project
+summary: I built my first project today
+stack: [Arduino, C++]
+---
+
+## The goal
+Placeholder text about the goal.
+
+
+## Build breakdown
+Placeholder for build breakdown.
+
+## What broke
+Placeholder for what broke.
+
+## What's next
+Placeholder for what's next.

@@ -1,6 +1,26 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getCollection } from "astro:content";
+import ProjectEntry from "../components/ProjectEntry.astro";
+const projects = await getCollection("projects");
 ---
 <BaseLayout>
 	<h1>Projects</h1>
+	<ul class="cards">
+		{projects.map((project) => (
+			<li>
+		<ProjectEntry project={project} />
+			</li>
+		))}
+	</ul>
 </BaseLayout>
+
+<style>
+li {
+	transition: transform 0.2s;
+}
+
+li:hover {
+	transform: translateY(-4px);
+}
+    </style>

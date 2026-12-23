@@ -28,7 +28,12 @@ main{
   padding: 5px;
 }
 
-li{
-  list-style-type: none;
-  /* margin-bottom: 10px; */
+
+ul.cards{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
