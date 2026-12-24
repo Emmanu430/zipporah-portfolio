@@ -13,15 +13,21 @@
 
     /* Neutral */
     --color-cream: #FAF6F2;
+  
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Work Sans', sans-serif;
+  --font-mono: 'Space Mono', monospace;
 }
 
 body{
   margin: 0;
   padding: 0;
 	background-color: var(--color-background);
+	font-family: var(--font-body);
 }
-h1 {
+h1, h2 {
 	color: var(--color-text);
+	font-family: var(--font-display);
 }
 
 main{

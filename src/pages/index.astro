@@ -2,5 +2,72 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 <BaseLayout>
-	<h1>Zipporah Akande</h1>
+	<section class="hero ">
+		<div class="hero-text">
+			<p class="label">Zipporah Akande</p>
+			<h1>I build physical things that run code.</h1>
+			<p>I design and program embedded and IoT devices, working across both hardware and software. This is where I share what I build, what breaks and what I learn along the way.</p>
+			<div class="links">
+				<a href="#" class="button" target="_blank">GitHub</a>
+				<a href="#" class="button" target="_blank">LinkedIn</a>
+			</div>
+		</div>
+		<div class="hero-img">
+			<img width="280"
+				src="/zipporah-portfolio/profile.jpg" 
+				alt="Silhouette of Zipporah Akande" />
+		</div>
+	</section>
 </BaseLayout>
+
+<style>
+	section.hero {
+	display: flex;
+	padding: 20px;
+	justify-content: center;
+	gap: 140px;
+	align-items: center;
+	min-height: 80vh;
+	padding: 32px 20px;
+}
+	.hero-text {
+	max-width: 40rem;
+	}
+	.hero-text p.label{
+		font-size: 1.2rem;
+		font-weight: bold;
+		font-family: var(--font-mono);
+		text-transform: uppercase;
+		letter-spacing: 1px;
+	}
+	.hero-text h1{
+		font-size: 3rem;
+		line-height: 1.2;
+	}
+	div.links{
+		display: flex;
+		gap: 20px;
+	}
+	a.button{
+		/* background-color: var(--color-accent); */
+		border: 2px solid var(--color-grounding);
+		padding: 8px;
+		border-radius: 6px;
+		text-decoration: none;
+		color: var(--color-text)
+	}
+	a.button:hover{
+		background-color: var(--color-accent);
+		color: var(--color-cream);
+	}
+	img{
+		transform: rotate(3deg);               
+		border: 2px solid var(--color-grounding);
+		transition: transform 0.5s;
+		padding: 15px;
+		background-color: var(--color-surface);
+	}
+	img:hover{
+		transform: rotate(0deg);
+	}
+</style>
