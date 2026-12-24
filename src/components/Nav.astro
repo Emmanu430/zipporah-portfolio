@@ -9,8 +9,7 @@
             gap: 15px;
             align-items: center;
             justify-content: space-between;
-            padding-left: 10px;
-            padding-right: 10px;
+            padding: 5px 40px;
         }
         p {
             color: var(--color-text);
@@ -36,14 +35,73 @@
             text-decoration: underline;
             text-decoration-color: var(--color-accent);
         }
+        button.menu-icon{
+            display: none;
+            cursor: pointer;
+        }
+        button.menu-icon {
+        background: none; 
+        border: none; 
+        }
+        .menu-icon .bi-x {
+            display: none; 
+        }
+        .menu-icon.open .bi-list { display: none; }
+        .menu-icon.open .bi-x { display: block; }
+        @media (max-width: 600px){
+            div{
+                flex-direction: column;
+                padding: 5px 15px;
+            }
+            div.logo{
+                width: 100%;
+                display: flex;
+                flex-direction: row;
+                justify-content: space-between;
+            }
+            button.menu-icon{
+                display: block;
+            }
+            ul.navbar{
+                display: none;
+            }
+            ul.navbar.open{
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                width: 100%;
+            }
+        }
     </style>
     <div>
-        <p>Zipporah Akande</p>
-        <ul>
+        <div class="logo">
+            <p>Zipporah Akande</p>
+            <button class="menu-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-list" viewBox="0 0 16 16">
+                    <path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/>
+                </svg>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x" viewBox="0 0 16 16">
+                    <path d="M4.646 4.646a.5.5 0 0 1 .708 0L8 7.293l2.646-2.647a.5.5 0 0 1 .708.708L8.707 8l2.647 2.646a.5.5 0 0 1-.708.708L8 8.707l-2.646 2.647a.5.5 0 0 1-.708-.708L7.293 8 4.646 5.354a.5.5 0 0 1 0-.708"/>
+                </svg>
+            </button>
+        </div>
+        <ul class="navbar">
             <li><a href="/zipporah-portfolio/">Home</a></li>
             <li><a href="/zipporah-portfolio/projects">Projects</a></li>
             <li><a href="/zipporah-portfolio/devlog">Devlog</a></li>
             <li><a href="/zipporah-portfolio/docs">Docs</a></li>
         </ul>
+        
     </div>
 </nav>
+<script>
+    const button = document.querySelector('.menu-icon');
+    const menu = document.querySelector('.navbar');
+
+    if (button && menu) {
+        button.addEventListener('click', () => {
+        button.classList.toggle('open');
+        menu.classList.toggle('open');
+        });
+    }
+</script>
