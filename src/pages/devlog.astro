@@ -5,8 +5,7 @@ import DevlogEntry from "../components/DevlogEntry.astro";
 const devlog = await getCollection("devlog");
 devlog.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
-<BaseLayout>
-	<h1>Development Log</h1>
+<BaseLayout title="Devlog | Zipporah Akande">	<h1>Development Log</h1>
 	<ul class="cards">
 		{devlog.map((post) => (
             <li>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+const { title = "Zipporah Akande" } = Astro.props;
 ---
 
 <html lang="en">
@@ -13,7 +14,7 @@ import Nav from '../components/Nav.astro';
 		<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
 		<meta name="viewport" content="width=device-width" />
 		<meta name="generator" content={Astro.generator} />
-		<title>Zipporah Akande</title>
+		<title>{title}</title>
 		<script is:inline>
 			document.documentElement.dataset.theme = localStorage.getItem("theme") || "light";
 		</script>

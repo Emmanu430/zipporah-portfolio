@@ -12,42 +12,181 @@ const isActive = (href: string) =>
   <div class="container">
     <div class="top">
       <a class="logo" href={`${base}/`}>
-        <img src={`${base}/images/chip-logo.svg`} alt="" width="50" height="50" />
+        <img
+          src={`${base}/images/chip-logo.svg`}
+          alt=""
+          width="50"
+          height="50"
+        />
         <span class="logo-text">
           <span id="name">Zipporah Akande</span>
           <span id="tagline">Build &bull; Learn &bull; Document</span>
         </span>
       </a>
       <button class="menu-icon" aria-label="Menu" aria-expanded="false">
-        <svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" class="bi bi-list" aria-hidden="true"><path fill-rule="evenodd" d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"/></svg>
-        <svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" class="bi bi-x-lg" aria-hidden="true"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/></svg>
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          class="bi bi-list"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5"
+          />
+        </svg>
+        <svg
+          width="28"
+          height="28"
+          viewBox="0 0 16 16"
+          fill="currentColor"
+          class="bi bi-x-lg"
+          aria-hidden="true"
+        >
+          <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
+        </svg>
       </button>
     </div>
 
     <div class="menu">
       <ul class="links">
-        <li><a href={`${base}/`} class:list={["pill", { active: isActive(base) }]}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="bi bi-house-door-fill" aria-hidden="true"><path d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5"/></svg> Home
-        </a></li>
-        <li><a href={`${base}/projects`} class:list={["pill", { active: isActive(`${base}/projects`) }]}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="bi bi-folder-fill" aria-hidden="true"><path d="M9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.825a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3m-8.322.12q.322-.119.684-.12h5.396l-.707-.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981z"/></svg> Projects
-        </a></li>
-        <li><a href={`${base}/devlog`} class:list={["pill", { active: isActive(`${base}/devlog`) }]}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="bi bi-journal-bookmark-fill" aria-hidden="true"><path fill-rule="evenodd" d="M6 1h6v7a.5.5 0 0 1-.757.429L9 7.083 6.757 8.43A.5.5 0 0 1 6 8z"/> <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2"/> <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z"/></svg> Devlog
-        </a></li>
-        <li><a href={`${base}/docs`} class:list={["pill", { active: isActive(`${base}/docs`) }]}>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="bi bi-code-slash" aria-hidden="true"><path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0"/></svg> Docs
-        </a></li>
+        <li>
+          <a
+            href={`${base}/`}
+            class:list={["pill", { active: isActive(base) }]}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="bi bi-house-door-fill"
+              aria-hidden="true"
+            >
+              <path d="M6.5 14.5v-3.505c0-.245.25-.495.5-.495h2c.25 0 .5.25.5.5v3.5a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5v-7a.5.5 0 0 0-.146-.354L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.354 1.146a.5.5 0 0 0-.708 0l-6 6A.5.5 0 0 0 1.5 7.5v7a.5.5 0 0 0 .5.5h4a.5.5 0 0 0 .5-.5" />
+            </svg>{" "}
+            Home
+          </a>
+        </li>
+        <li>
+          <a
+            href={`${base}/projects`}
+            class:list={["pill", { active: isActive(`${base}/projects`) }]}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="bi bi-folder-fill"
+              aria-hidden="true"
+            >
+              <path d="M9.828 3h3.982a2 2 0 0 1 1.992 2.181l-.637 7A2 2 0 0 1 13.174 14H2.825a2 2 0 0 1-1.991-1.819l-.637-7a2 2 0 0 1 .342-1.31L.5 3a2 2 0 0 1 2-2h3.672a2 2 0 0 1 1.414.586l.828.828A2 2 0 0 0 9.828 3m-8.322.12q.322-.119.684-.12h5.396l-.707-.707A1 1 0 0 0 6.172 2H2.5a1 1 0 0 0-1 .981z" />
+            </svg>{" "}
+            Projects
+          </a>
+        </li>
+        <li>
+          <a
+            href={`${base}/devlog`}
+            class:list={["pill", { active: isActive(`${base}/devlog`) }]}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="bi bi-journal-bookmark-fill"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M6 1h6v7a.5.5 0 0 1-.757.429L9 7.083 6.757 8.43A.5.5 0 0 1 6 8z"
+              />
+              <path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2" />
+              <path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1z" />
+            </svg>{" "}
+            Devlog
+          </a>
+        </li>
+        <li>
+          <a
+            href={`${base}/docs`}
+            class:list={["pill", { active: isActive(`${base}/docs`) }]}
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="bi bi-code-slash"
+              aria-hidden="true"
+            >
+              <path d="M10.478 1.647a.5.5 0 1 0-.956-.294l-4 13a.5.5 0 0 0 .956.294zM4.854 4.146a.5.5 0 0 1 0 .708L1.707 8l3.147 3.146a.5.5 0 0 1-.708.708l-3.5-3.5a.5.5 0 0 1 0-.708l3.5-3.5a.5.5 0 0 1 .708 0m6.292 0a.5.5 0 0 0 0 .708L14.293 8l-3.147 3.146a.5.5 0 0 0 .708.708l3.5-3.5a.5.5 0 0 0 0-.708l-3.5-3.5a.5.5 0 0 0-.708 0" />
+            </svg>{" "}
+            Docs
+          </a>
+        </li>
       </ul>
 
       <div class="extras">
         <ul class="socials">
-          <li><a href="#" aria-label="GitHub"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" class="bi bi-github" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a></li>
-          <li><a href="#" aria-label="LinkedIn"><svg width="28" height="28" viewBox="0 0 16 16" fill="currentColor" class="bi bi-linkedin" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg></a></li>
+          <li>
+            <a href="#" aria-label="GitHub">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                class="bi bi-github"
+                aria-hidden="true"
+              >
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href="#" aria-label="LinkedIn">
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 16 16"
+                fill="currentColor"
+                class="bi bi-linkedin"
+                aria-hidden="true"
+              >
+                <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z" />
+              </svg>
+            </a>
+          </li>
         </ul>
         <button class="theme-toggle" aria-label="Switch light or dark mode">
-          <span class="sun"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="bi bi-sun-fill" aria-hidden="true"><path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708"/></svg></span>
-          <span class="moon"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" class="bi bi-moon-fill" aria-hidden="true"><path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278"/></svg></span>
+          <span class="sun">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="bi bi-sun-fill"
+              aria-hidden="true"
+            >
+              <path d="M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M8 0a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 0m0 13a.5.5 0 0 1 .5.5v2a.5.5 0 0 1-1 0v-2A.5.5 0 0 1 8 13m8-5a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2a.5.5 0 0 1 .5.5M3 8a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1 0-1h2A.5.5 0 0 1 3 8m10.657-5.657a.5.5 0 0 1 0 .707l-1.414 1.415a.5.5 0 1 1-.707-.708l1.414-1.414a.5.5 0 0 1 .707 0m-9.193 9.193a.5.5 0 0 1 0 .707L3.05 13.657a.5.5 0 0 1-.707-.707l1.414-1.414a.5.5 0 0 1 .707 0m9.193 2.121a.5.5 0 0 1-.707 0l-1.414-1.414a.5.5 0 0 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .707M4.464 4.465a.5.5 0 0 1-.707 0L2.343 3.05a.5.5 0 1 1 .707-.707l1.414 1.414a.5.5 0 0 1 0 .708" />
+            </svg>
+          </span>
+          <span class="moon">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 16 16"
+              fill="currentColor"
+              class="bi bi-moon-fill"
+              aria-hidden="true"
+            >
+              <path d="M6 .278a.77.77 0 0 1 .08.858 7.2 7.2 0 0 0-.878 3.46c0 4.021 3.278 7.277 7.318 7.277q.792-.001 1.533-.16a.79.79 0 0 1 .81.316.73.73 0 0 1-.031.893A8.35 8.35 0 0 1 8.344 16C3.734 16 0 12.286 0 7.71 0 4.266 2.114 1.312 5.124.06A.75.75 0 0 1 6 .278" />
+            </svg>
+          </span>
         </button>
       </div>
     </div>
@@ -62,7 +201,8 @@ const isActive = (href: string) =>
     padding: 12px 20px;
   }
   .container {
-    background: var(--color-surface) url("/zipporah-portfolio/circuit-pattern.svg") center / cover no-repeat;
+    background: var(--color-surface)
+      url("/zipporah-portfolio/circuit-pattern.svg") center / cover no-repeat;
     border: 1px solid var(--color-accent);
     border-radius: 18px;
     padding: 12px 20px;
@@ -71,36 +211,86 @@ const isActive = (href: string) =>
     justify-content: space-between;
     gap: 20px;
   }
-  a { color: var(--color-text); text-decoration: none; }
-  ul { list-style: none; margin: 0; padding: 0; }
+  a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
 
-  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
   .logo-text {
     display: flex;
     flex-direction: column;
     border-left: 2px solid var(--color-accent);
     padding-left: 10px;
   }
-  #name { font-family: var(--font-display); font-weight: bold; font-size: 1.25rem; }
-  #tagline { font-size: 0.75rem; font-style: italic; }
+  #name {
+    font-family: var(--font-display);
+    font-weight: bold;
+    font-size: 1.25rem;
+  }
+  #tagline {
+    font-size: 0.75rem;
+    font-style: italic;
+  }
 
-  .menu { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-  .links { display: flex; gap: 8px; margin: 0 auto; }
+  .menu {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .links {
+    display: flex;
+    gap: 8px;
+    margin: 0 auto;
+  }
   .pill {
     display: flex;
     align-items: center;
     gap: 6px;
     padding: 8px 14px;
     border-radius: 14px;
-    transition: background-color 0.3s, color 0.3s;
+    transition:
+      background-color 0.3s,
+      color 0.3s;
   }
-  .pill:hover, .pill.active { background: var(--color-accent); color: #faf6f2; }
+  .pill:hover,
+  .pill.active {
+    background: var(--color-accent);
+    color: #faf6f2;
+  }
 
-  .extras, .socials { display: flex; align-items: center; gap: 12px; }
-  .socials { padding-right: 16px; border-right: 2px solid var(--color-accent); }
-  .socials a { display: flex; padding: 5px; border: 2px solid var(--color-accent); border-radius: 6px; }
+  .extras,
+  .socials {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .socials {
+    padding-right: 16px;
+    border-right: 2px solid var(--color-accent);
+  }
+  .socials a {
+    display: flex;
+    padding: 5px;
+    border: 2px solid var(--color-accent);
+    border-radius: 6px;
+  }
 
-  button { cursor: pointer; color: var(--color-text); }
+  button {
+    cursor: pointer;
+    color: var(--color-text);
+  }
   .theme-toggle {
     display: flex;
     gap: 2px;
@@ -109,25 +299,76 @@ const isActive = (href: string) =>
     border-radius: 20px;
     background: var(--color-cream);
   }
-  .theme-toggle span { display: flex; padding: 4px; border-radius: 50%; }
-  .sun, :global(html[data-theme="dark"]) .moon { background: var(--color-accent); color: #faf6f2; }
-  :global(html[data-theme="dark"]) .sun { background: none; color: var(--color-text); }
+  .theme-toggle span {
+    display: flex;
+    padding: 4px;
+    border-radius: 50%;
+  }
+  .sun,
+  :global(html[data-theme="dark"]) .moon {
+    background: var(--color-accent);
+    color: #faf6f2;
+  }
+  :global(html[data-theme="dark"]) .sun {
+    background: none;
+    color: var(--color-text);
+  }
 
-  .menu-icon { display: none; background: none; border: none; padding: 4px; }
-  .menu-icon .bi-x-lg, .menu-icon.open .bi-list { display: none; }
-  .menu-icon.open .bi-x-lg { display: block; }
+  .menu-icon {
+    display: none;
+    background: none;
+    border: none;
+    padding: 4px;
+  }
+  .menu-icon .bi-x-lg,
+  .menu-icon.open .bi-list {
+    display: none;
+  }
+  .menu-icon.open .bi-x-lg {
+    display: block;
+  }
 
   /* tablets and phones */
   @media (max-width: 1000px) {
-    nav { padding: 8px 10px; }
-    .container { flex-direction: column; align-items: stretch; gap: 0; padding: 10px 14px; }
-    .top { display: flex; justify-content: space-between; align-items: center; }
-    .menu-icon { display: block; }
-    .menu { display: none; }
-    .menu.open { display: flex; flex-direction: column; align-items: stretch; padding-top: 14px; }
-    .links { flex-direction: column; margin: 0; }
-    .extras { justify-content: space-between; border-top: 2px solid var(--color-accent); padding-top: 12px; }
-    .socials { border: none; padding: 0; }
+    nav {
+      padding: 8px 10px;
+    }
+    .container {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+      padding: 10px 14px;
+    }
+    .top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .menu-icon {
+      display: block;
+    }
+    .menu {
+      display: none;
+    }
+    .menu.open {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      padding-top: 14px;
+    }
+    .links {
+      flex-direction: column;
+      margin: 0;
+    }
+    .extras {
+      justify-content: space-between;
+      border-top: 2px solid var(--color-accent);
+      padding-top: 12px;
+    }
+    .socials {
+      border: none;
+      padding: 0;
+    }
   }
 </style>
 
