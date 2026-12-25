@@ -1,0 +1,131 @@
+<div id="board"></div>
+
+<script>
+  import * as THREE from "three";
+
+  const holder = document.querySelector("#board");
+
+  if (holder) {
+    const width = holder.clientWidth;
+    const height = 400;
+
+    // the film set
+    const scene = new THREE.Scene();
+
+    // where we watch from
+    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
+    camera.position.z = 4;
+
+    // draws the picture on the page
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setSize(width, height);
+    holder.appendChild(renderer.domElement);
+
+    // the actor: shape + costume
+    const box = new THREE.Mesh(
+      new THREE.BoxGeometry(3, 0.05, 1.5),
+      new THREE.MeshStandardMaterial({ color: "#6B4A3C" }),
+    );
+    scene.add(box);
+    scene.add(new THREE.AmbientLight("#ffffff", 1.5));
+    function addChip(x: number, z: number, name: string) {
+      const chip = new THREE.Mesh(
+        new THREE.BoxGeometry(0.5, 0.1, 0.5),
+        new THREE.MeshStandardMaterial({ color: "#C4586B" }),
+      );
+      chip.position.set(x, 0.075, z);
+      const side = chip.material;
+      const top = new THREE.MeshStandardMaterial({ map: makeLabel(name) });
+      chip.material = [side, side, top, side, side, side] as any;
+      box.add(chip);
+      return chip;
+    }
+
+    function makeLabel(text: string) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 256;
+      canvas.height = 256;
+      const ctx = canvas.getContext("2d")!;
+
+      ctx.fillStyle = "#C4586B";
+      ctx.fillRect(0, 0, 256, 256);
+      ctx.fillStyle = "#FAF6F2";
+      ctx.font = "bold 60px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 128, 128);
+
+      const texture = new THREE.CanvasTexture(canvas);
+      texture.colorSpace = THREE.SRGBColorSpace;
+      return texture;
+    }
+
+    addChip(-0.9, 0, "Projects").userData.url = "/zipporah-portfolio/projects";
+    addChip(0, 0.5, "Devlog").userData.url = "/zipporah-portfolio/devlog";
+    addChip(1.075, 0, "Docs").userData.url = "/zipporah-portfolio/docs";
+
+    const lamp = new THREE.DirectionalLight("#ffffff", 2);
+    lamp.position.set(2, 3, 4);
+    scene.add(lamp);
+    box.rotation.x = 0.8;
+    let mouseX = 0;
+    let mouseY = 0;
+
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.addEventListener("pointermove", (event) => {
+      if (!calm) {
+        mouseX = event.clientX / window.innerWidth - 0.5;
+        mouseY = event.clientY / window.innerHeight - 0.5;
+      }
+    });
+    const raycaster = new THREE.Raycaster();
+    const pointer = new THREE.Vector2();
+
+    renderer.domElement.addEventListener("click", (event) => {
+      const area = renderer.domElement.getBoundingClientRect();
+      pointer.x = ((event.clientX - area.left) / area.width) * 2 - 1;
+      pointer.y = -((event.clientY - area.top) / area.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+      const hit = raycaster.intersectObjects(box.children)[0];
+
+      if (hit) {
+        window.location.href = hit.object.userData.url;
+      }
+    });
+
+    renderer.domElement.addEventListener("pointermove", (event) => {
+      const area = renderer.domElement.getBoundingClientRect();
+
+      pointer.x = ((event.clientX - area.left) / area.width) * 2 - 1;
+      pointer.y = -((event.clientY - area.top) / area.height) * 2 + 1;
+
+      raycaster.setFromCamera(pointer, camera);
+
+      const hit = raycaster.intersectObjects(box.children)[0];
+
+      if (hit) {
+        renderer.domElement.style.cursor = "pointer";
+      } else {
+        renderer.domElement.style.cursor = "default";
+      }
+    });
+    function resize() {
+      const newWidth = holder!.clientWidth;
+
+      camera.aspect = newWidth / height;
+      camera.position.z = newWidth < 500 ? 5 : 4;
+      camera.updateProjectionMatrix();
+
+      renderer.setSize(newWidth, height);
+    }
+    resize();
+    window.addEventListener("resize", resize);
+    renderer.setAnimationLoop(() => {
+      box.rotation.x = mouseY + 0.8;
+      box.rotation.y = mouseX;
+      renderer.render(scene, camera);
+    });
+  }
+</script>
