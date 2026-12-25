@@ -1,0 +1,53 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 140" fill="none">
+
+  <g stroke="#A95765" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.3">
+
+    <!-- Top-left circuit -->
+    <path d="M0 30 H90 L112 52 H190"></path>
+    <path d="M55 0 V18 L75 38 H145"></path>
+    <path d="M190 52 L215 27 H290"></path>
+
+    <!-- Left branching paths -->
+    <path d="M0 95 H65 L85 75 H155 L175 55"></path>
+    <path d="M95 140 V112 L120 87 H180"></path>
+    <path d="M215 140 V115 L245 85 H310"></path>
+
+    <!-- Upper middle traces -->
+    <path d="M420 0 L445 25 H520 L545 50 H610"></path>
+    <path d="M480 0 V18 L505 43"></path>
+    <path d="M650 0 L675 25 H735"></path>
+
+    <!-- Right-side branching paths -->
+    <path d="M1600 25 H1510 L1485 50 H1410"></path>
+    <path d="M1600 70 H1535 L1510 95 H1440 L1420 115"></path>
+    <path d="M1540 140 V120 L1515 95"></path>
+    <path d="M1390 0 V22 L1360 52 H1300"></path>
+
+    <!-- Lower middle traces -->
+    <path d="M650 140 V115 L680 85 H760"></path>
+    <path d="M790 140 L815 115 H875 L900 90 H970"></path>
+    <path d="M1050 140 V112 L1075 87 H1140"></path>
+    <path d="M1200 140 L1225 115 H1300"></path>
+
+  </g>
+
+  <!-- Connection nodes -->
+  <g fill="#A95765" opacity="0.2">
+    <circle cx="90" cy="30" r="4"></circle>
+    <circle cx="190" cy="52" r="4"></circle>
+    <circle cx="155" cy="87" r="4"></circle>
+    <circle cx="310" cy="85" r="4"></circle>
+    <circle cx="445" cy="25" r="4"></circle>
+    <circle cx="610" cy="50" r="4"></circle>
+    <circle cx="735" cy="25" r="4"></circle>
+    <circle cx="1510" cy="25" r="4"></circle>
+    <circle cx="1410" cy="50" r="4"></circle>
+    <circle cx="1440" cy="95" r="4"></circle>
+    <circle cx="1360" cy="52" r="4"></circle>
+    <circle cx="875" cy="115" r="4"></circle>
+    <circle cx="970" cy="90" r="4"></circle>
+    <circle cx="1140" cy="87" r="4"></circle>
+  </g>
+
+</svg>

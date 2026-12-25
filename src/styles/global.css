@@ -17,8 +17,19 @@
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Work Sans', sans-serif;
   --font-mono: 'Space Mono', monospace;
+  --font-serif: 'Fraunces', serif;
+}
+:root[data-theme="dark"] {
+  --color-background: #241a17;
+  --color-surface: #3d2a2c;
+  --color-text: #f6e6e7;
+  --color-grounding: #e8b8bc;
+  --color-cream: #32251f;
 }
 
+body {
+  color: var(--color-text);
+}
 body{
   margin: 0;
   padding: 0;

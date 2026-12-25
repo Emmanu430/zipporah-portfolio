@@ -1,0 +1,19 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <!-- Circuit pins -->
+  <g stroke="#3A2A22" stroke-width="3" stroke-linecap="round">
+    <path d="M25 8 V18 M50 8 V18 M75 8 V18"></path>
+    <path d="M25 82 V92 M50 82 V92 M75 82 V92"></path>
+    <path d="M8 25 H18 M8 50 H18 M8 75 H18"></path>
+    <path d="M82 25 H92 M82 50 H92 M82 75 H92"></path>
+  </g>
+
+  <!-- Chip body -->
+  <rect x="18" y="18" width="64" height="64" rx="9" fill="#E8B8BC" stroke="#3A2A22" stroke-width="3"></rect>
+
+  <!-- Inner border -->
+  <rect x="25" y="25" width="50" height="50" rx="5" stroke="#C4586B" stroke-width="1.5"></rect>
+
+  <!-- Letter Z -->
+  <text x="50" y="61" text-anchor="middle" font-size="43" font-weight="bold" font-family="Georgia, serif" fill="#3A2A22">Z</text>
+</svg>
