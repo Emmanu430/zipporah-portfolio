@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CircuitBoard from "../components/CircuitBoard.astro";
+import ThreeD from "../components/3D.astro";
 const base = "/zipporah-portfolio";
-
 ---
 
 <BaseLayout>
@@ -24,9 +24,7 @@ const base = "/zipporah-portfolio";
       </p>
 
       <div class="links">
-        <a
-            href={`${base}/projects`}
-		 class="button primary">
+        <a href={`${base}/projects`} class="button primary">
           Explore my work <span>↗</span>
         </a>
 
@@ -80,15 +78,76 @@ const base = "/zipporah-portfolio";
       </div>
     </div>
   </section>
+  <section class="motherboard-section">
+    <div class="motherboard-intro">
+      <p class="section-label">02 / HARDWARE ARCHITECTURE</p>
 
-  <section class="focus">
-    <h2>Current focus</h2>
-    <ul class="cards">
-      <li>Building an ESP32 sensor node</li>
-      <li>Learning low-power firmware</li>
-      <li>Documenting my first PCB design</li>
-    </ul>
+      <h2>
+        Engineering,
+        <span>in layers.</span>
+      </h2>
+
+      <p>
+        Every component has a purpose. Every connection tells a story. Explore
+        the architecture behind the hardware.
+      </p>
+    </div>
+
+    <ThreeD />
   </section>
+  <section class="focus">
+  <div class="focus-header">
+    <div>
+      <p class="section-label">03 / WORKBENCH LOG</p>
+      <h2>Current focus</h2>
+    </div>
+    <span class="focus-badge">
+      <span class="status-dot"></span> ACTIVE
+    </span>
+  </div>
+
+  <ul class="cards">
+    <li>
+      <div class="card-top">
+        <span class="card-index">01</span>
+        <span class="card-tag">HARDWARE</span>
+      </div>
+      <h3>Building an ESP32 sensor node</h3>
+      <p>Wiring up sensors, testing power draw, and validating readings.</p>
+      <div class="progress-wrap">
+        <span class="progress-label">IN PROGRESS</span>
+        <div class="progress-bar"><span style="width: 65%"></span></div>
+      </div>
+    </li>
+
+    <li>
+      <div class="card-top">
+        <span class="card-index">02</span>
+        <span class="card-tag">FIRMWARE</span>
+      </div>
+      <h3>Learning low-power firmware</h3>
+      <p>Exploring deep-sleep cycles, wake sources, and battery optimization.</p>
+      <div class="progress-wrap">
+        <span class="progress-label">EXPLORING</span>
+        <div class="progress-bar"><span style="width: 40%"></span></div>
+      </div>
+    </li>
+
+    <li>
+      <div class="card-top">
+        <span class="card-index">03</span>
+        <span class="card-tag">PCB DESIGN</span>
+      </div>
+      <h3>Documenting my first PCB design</h3>
+      <p>Capturing schematic notes, footprint choices, and layout lessons.</p>
+      <div class="progress-wrap">
+        <span class="progress-label">DOCUMENTING</span>
+        <div class="progress-bar"><span style="width: 55%"></span></div>
+      </div>
+    </li>
+  </ul>
+</section>
+
 </BaseLayout>
 
 <style>
@@ -148,7 +207,9 @@ const base = "/zipporah-portfolio";
   }
 
   @keyframes underline-in {
-    to { transform: scaleX(1); }
+    to {
+      transform: scaleX(1);
+    }
   }
 
   /* BUTTONS */
@@ -330,40 +391,162 @@ const base = "/zipporah-portfolio";
   }
 
   @keyframes float {
-    50% { transform: translateY(-8px); }
+    50% {
+      transform: translateY(-8px);
+    }
   }
 
-  /* CURRENT FOCUS */
+ /* CURRENT FOCUS */
+.focus {
+  position: relative;
+  max-width: 64rem;
+  margin: 40px auto 90px;
+  padding: 36px 28px;
+  border: 1.5px solid var(--color-grounding);
+  border-radius: 8px;
+  background: var(--color-cream);
+  box-shadow: 6px 6px 0 var(--color-accent);
+}
+
+.focus-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 26px;
+  border-bottom: 1px dashed color-mix(in srgb, var(--color-grounding) 30%, transparent);
+}
+
+.focus-header h2 {
+  margin: 6px 0 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  line-height: 1.1;
+}
+
+.focus-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--color-grounding);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 1px;
+  color: #26965c;
+  font-weight: bold;
+}
+
+.focus .cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.focus .cards li {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-grounding);
+  border-radius: 6px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.focus .cards li:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--color-accent);
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+}
+
+.card-index {
+  font-weight: bold;
+  color: var(--color-accent);
+}
+
+.card-tag {
+  padding: 2px 7px;
+  border: 1px solid color-mix(in srgb, var(--color-grounding) 35%, transparent);
+  border-radius: 4px;
+  background: var(--color-cream);
+  color: var(--color-text);
+  opacity: 0.85;
+}
+
+.focus .cards h3 {
+  margin: 2px 0 0;
+  font-size: 1.05rem;
+  line-height: 1.3;
+}
+
+.focus .cards p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+  opacity: 0.78;
+}
+
+.progress-wrap {
+  margin-top: auto;
+  padding-top: 12px;
+}
+
+.progress-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 1px;
+  opacity: 0.65;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-grounding) 12%, transparent);
+  overflow: hidden;
+}
+
+.progress-bar span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent);
+  border-radius: inherit;
+}
+
+/* Mobile breakpoint update */
+@media (max-width: 768px) {
   .focus {
-    padding: 32px 20px;
-    border: 1px solid var(--color-grounding);
-    border-radius: 4px;
-    background: var(--color-cream);
-    max-width: 60rem;
-    margin: 40px auto;
+    margin: 40px 12px 70px;
+    padding: 24px 18px;
   }
 
-  .focus h2 {
-    margin-top: -47px;
-    background: var(--color-cream);
-    border: 1px solid var(--color-grounding);
-    border-radius: 4px;
-    width: fit-content;
-    padding: 3px 7px;
-    font-family: var(--font-mono);
-    font-size: 14px;
+  .focus-header {
+    flex-direction: column;
+    align-items: flex-start;
   }
 
-  .focus li::before {
-    content: "";
-    display: inline-block;
-    height: 5px;
-    width: 5px;
-    border-radius: 50%;
-    background: var(--color-accent);
-    border: 3px solid var(--color-grounding);
-    margin-right: 8px;
+  .focus .cards {
+    grid-template-columns: 1fr;
   }
+}
+
 
   /* MOBILE */
   @media (max-width: 768px) {
@@ -399,6 +582,40 @@ const base = "/zipporah-portfolio";
     .focus {
       margin: 40px 12px;
     }
+  }
+  .motherboard-section {
+    position: relative;
+    padding: 100px 20px 80px;
+    overflow: hidden;
+  }
+
+  .motherboard-intro {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    color: var(--color-accent);
+  }
+
+  .motherboard-intro h2 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    margin: 15px 0;
+  }
+
+  .motherboard-intro h2 span {
+    color: var(--color-accent);
+  }
+
+  .motherboard-intro > p:last-child {
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.7;
+    opacity: 0.75;
   }
 
   @media (prefers-reduced-motion: reduce) {
