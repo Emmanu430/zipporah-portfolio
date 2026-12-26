@@ -1,36 +1,86 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import CircuitBoard from "../components/CircuitBoard.astro";
+const base = "/zipporah-portfolio";
+
 ---
 
 <BaseLayout>
   <section class="hero">
+    <CircuitBoard />
+
     <div class="hero-text">
       <p class="label">Zipporah Akande</p>
-      <h1>I build physical things that run code.</h1>
+
+      <h1>
+        I build physical things that
+        <span class="heading-highlight">run code.</span>
+      </h1>
+
       <p>
         I design and program embedded and IoT devices, working across both
         hardware and software. This is where I share what I build, what breaks
         and what I learn along the way.
       </p>
+
       <div class="links">
-        <a href="https://github.com/intrusion26"  rel="noopener noreferrer" class="button" target="_blank">
-          GitHub
+        <a
+            href={`${base}/projects`}
+		 class="button primary">
+          Explore my work <span>↗</span>
         </a>
-        <a href="http://www.linkedin.com/in/zipporah-akande-25748233a" rel="noopener noreferrer" class="button" target="_blank">
-          LinkedIn
+
+        <a
+          href="https://github.com/intrusion26"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button"
+        >
+          GitHub ↗
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/zipporah-akande-25748233a"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="button"
+        >
+          LinkedIn ↗
         </a>
       </div>
     </div>
+
     <div class="hero-img">
       <img
         width="280"
         src="/zipporah-portfolio/profile.jpg"
         alt="Silhouette of Zipporah Akande"
       />
+
+      <div class="portrait-caption">
+        <span class="caption-line"></span>
+        <span>FIG. 01 / THE ENGINEER</span>
+      </div>
+
+      <div class="tech-card">
+        <span class="tech-card-icon">⌘</span>
+        <div>
+          <small>CURRENT FOCUS</small>
+          <strong>Embedded Systems</strong>
+          <span>Hardware × Software</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="system-status">
+      <span class="status-dot"></span>
+      <div>
+        <small>SYSTEM STATUS</small>
+        <strong>ONLINE</strong>
+      </div>
     </div>
   </section>
-  <CircuitBoard />
+
   <section class="focus">
     <h2>Current focus</h2>
     <ul class="cards">
@@ -42,99 +92,323 @@ import CircuitBoard from "../components/CircuitBoard.astro";
 </BaseLayout>
 
 <style>
-  section.hero {
+  /* HERO */
+  .hero {
     display: flex;
     justify-content: center;
-    gap: 140px;
     align-items: center;
+    gap: 140px;
     min-height: 80vh;
     padding: 32px 20px;
+    position: relative;
+    overflow: hidden;
   }
+
+  .hero-text,
+  .hero-img {
+    position: relative;
+    z-index: 1;
+  }
+
   .hero-text {
     max-width: 40rem;
   }
-  .hero-text p.label {
+
+  .hero-text .label {
     font-size: 1.2rem;
     font-weight: bold;
     font-family: var(--font-mono);
     text-transform: uppercase;
     letter-spacing: 1px;
   }
+
   .hero-text h1 {
     font-size: 3rem;
     line-height: 1.2;
   }
-  div.links {
-    display: flex;
-    gap: 20px;
+
+  .heading-highlight {
+    color: var(--color-accent);
+    position: relative;
+    display: inline-block;
   }
-  a.button {
-    /* background-color: var(--color-accent); */
-    border: 2px solid var(--color-grounding);
-    padding: 8px;
+
+  .heading-highlight::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    width: 100%;
+    height: 3px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: underline-in 0.8s ease forwards;
+    animation-delay: 0.5s;
+  }
+
+  @keyframes underline-in {
+    to { transform: scaleX(1); }
+  }
+
+  /* BUTTONS */
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    border: 1.5px solid var(--color-grounding);
+    padding: 10px 16px;
     border-radius: 6px;
     text-decoration: none;
     color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    transition: all 0.25s ease;
   }
-  a.button:hover {
-    background-color: var(--color-accent);
+
+  .button.primary {
+    background: var(--color-grounding);
     color: var(--color-cream);
   }
-  img {
+
+  .button:hover {
+    transform: translateY(-3px);
+    border-color: var(--color-accent);
+    background: var(--color-accent);
+    color: var(--color-cream);
+  }
+
+  .button span {
+    transition: transform 0.25s ease;
+  }
+
+  .button.primary:hover span {
+    transform: translate(3px, -3px);
+  }
+
+  /* PORTRAIT */
+  .hero-img img {
+    display: block;
+    width: 280px;
+    max-width: 100%;
+    height: auto;
     transform: rotate(3deg);
     border: 2px solid var(--color-grounding);
-    transition: transform 0.5s;
     padding: 15px;
-    background-color: var(--color-surface);
+    background: var(--color-surface);
+    transition: transform 0.5s;
   }
-  img:hover {
+
+  .hero-img img:hover {
     transform: rotate(0deg);
   }
+
+  .portrait-caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    color: var(--color-text);
+    opacity: 0.75;
+  }
+
+  .caption-line {
+    width: 35px;
+    height: 1px;
+    background: var(--color-accent);
+  }
+
+  /* SYSTEM STATUS */
+  .system-status {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: fit-content;
+    padding: 14px 22px;
+    border: 1.5px solid var(--color-accent);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-surface) 85%, transparent);
+    box-shadow: 4px 4px 0 var(--color-accent);
+    position: absolute;
+    top: 12%;
+    right: 8%;
+    z-index: 2;
+    backdrop-filter: blur(8px);
+  }
+
+  .status-dot {
+    width: 11px;
+    height: 11px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #36a66b;
+    box-shadow: 0 0 10px #36a66b;
+    animation: pulse 2s infinite;
+  }
+
+  .system-status div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .system-status small,
+  .tech-card small {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    color: var(--color-text);
+    opacity: 0.7;
+  }
+
+  .system-status strong {
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    color: #26965c;
+    letter-spacing: 1px;
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.5;
+      transform: scale(0.8);
+    }
+  }
+
+  /* TECH CARD */
+  .tech-card {
+    position: absolute;
+    right: -35px;
+    bottom: 25px;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 16px;
+    background: var(--color-surface);
+    border: 1px solid var(--color-grounding);
+    border-radius: 8px;
+    box-shadow: 4px 4px 0 var(--color-accent);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .tech-card-icon {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    background: var(--color-accent);
+    color: var(--color-cream);
+    font-size: 1.4rem;
+  }
+
+  .tech-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tech-card strong {
+    font-size: 0.9rem;
+  }
+
+  .tech-card div span {
+    font-size: 0.75rem;
+    opacity: 0.7;
+  }
+
+  @keyframes float {
+    50% { transform: translateY(-8px); }
+  }
+
+  /* CURRENT FOCUS */
   .focus {
     padding: 32px 20px;
     border: 1px solid var(--color-grounding);
     border-radius: 4px;
-    background-color: var(--color-cream);
+    background: var(--color-cream);
     max-width: 60rem;
     margin: 40px auto;
   }
+
   .focus h2 {
     margin-top: -47px;
-    background-color: var(--color-cream);
-    border-radius: 4px;
-
+    background: var(--color-cream);
     border: 1px solid var(--color-grounding);
+    border-radius: 4px;
     width: fit-content;
     padding: 3px 7px;
     font-family: var(--font-mono);
     font-size: 14px;
   }
-  li::before {
+
+  .focus li::before {
     content: "";
     display: inline-block;
     height: 5px;
     width: 5px;
     border-radius: 50%;
-    background-color: var(--color-accent);
+    background: var(--color-accent);
     border: 3px solid var(--color-grounding);
     margin-right: 8px;
   }
+
+  /* MOBILE */
   @media (max-width: 768px) {
-    section.hero {
+    .hero {
       flex-direction: column;
-      gap: 32px;
+      gap: 40px;
+      padding-top: 100px;
     }
 
     .hero-text h1 {
       font-size: 2.2rem;
     }
 
+    .hero-img {
+      margin-bottom: 35px;
+    }
+
+    .hero-img img {
+      width: 220px;
+    }
+
+    .tech-card {
+      right: -15px;
+      bottom: -15px;
+    }
+
+    .system-status {
+      top: 15px;
+      right: 15px;
+      padding: 10px 14px;
+    }
+
     .focus {
       margin: 40px 12px;
     }
-    img {
-      width: 220px;
-      height: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
     }
   }
 </style>

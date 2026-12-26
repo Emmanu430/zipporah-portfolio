@@ -1,131 +1,94 @@
-<div id="board"></div>
+<svg
+  class="circuit-board"
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 1440 900"
+  fill="none"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+>
+  <g
+    stroke="#D98A9E"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <!-- Top left traces -->
+    <path d="M0 100 H90 L130 60 H250 L290 20 H420" />
+    <path d="M0 145 H65 L110 100 H210 L250 60 H330" />
+    <path d="M120 0 V40 L160 80 H240" />
+    <path d="M290 0 L330 40 H410 L450 80 H520" />
 
-<script>
-  import * as THREE from "three";
+    <!-- Top right traces -->
+    <path d="M1440 90 H1340 L1300 130 H1190 L1150 170 H1080" />
+    <path d="M1440 145 H1370 L1320 195 H1230 L1190 235 H1120" />
+    <path d="M1350 0 V45 L1300 95 H1240" />
+    <path d="M1440 300 H1370 L1320 350 H1250 L1210 390" />
 
-  const holder = document.querySelector("#board");
+    <!-- Right middle traces -->
+    <path d="M1440 480 H1360 L1310 530 H1200 L1160 570" />
+    <path d="M1440 530 H1390 L1340 580 H1260 L1210 630 H1150" />
 
-  if (holder) {
-    const width = holder.clientWidth;
-    const height = 400;
+    <!-- Bottom left traces -->
+    <path d="M0 700 H80 L130 750 H230 L280 800 H380" />
+    <path d="M0 750 H50 L110 810 H190 L240 860 H340" />
+    <path d="M0 850 H70 L110 890" />
 
-    // the film set
-    const scene = new THREE.Scene();
+    <!-- Bottom right traces -->
+    <path d="M1440 700 H1360 L1310 750 H1200 L1150 800 H1050" />
+    <path d="M1440 760 H1390 L1340 810 H1250 L1200 860 H1100" />
+    <path d="M1440 850 H1380 L1330 900" />
 
-    // where we watch from
-    const camera = new THREE.PerspectiveCamera(50, width / height, 0.1, 100);
-    camera.position.z = 4;
+    <!-- Circuit connection nodes -->
+    <g fill="#D98A9E" stroke="none">
+      <circle cx="130" cy="60" r="5" />
+      <circle cx="250" cy="60" r="5" />
+      <circle cx="330" cy="40" r="5" />
+      <circle cx="1190" cy="170" r="5" />
+      <circle cx="1320" cy="195" r="5" />
+      <circle cx="1210" cy="390" r="5" />
+      <circle cx="1160" cy="570" r="5" />
+      <circle cx="280" cy="800" r="5" />
+      <circle cx="110" cy="810" r="5" />
+      <circle cx="1150" cy="800" r="5" />
+      <circle cx="1200" cy="860" r="5" />
+    </g>
+  </g>
 
-    // draws the picture on the page
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(width, height);
-    holder.appendChild(renderer.domElement);
+  <!-- Dot matrices -->
+  <!-- Dot matrices -->
+  <defs>
+    <pattern
+      id="circuit-dots"
+      width="22"
+      height="22"
+      patternUnits="userSpaceOnUse"
+    >
+      <circle cx="3" cy="3" r="3" fill="#D98A9E" />
+    </pattern>
+  </defs>
 
-    // the actor: shape + costume
-    const box = new THREE.Mesh(
-      new THREE.BoxGeometry(3, 0.05, 1.5),
-      new THREE.MeshStandardMaterial({ color: "#6B4A3C" }),
-    );
-    scene.add(box);
-    scene.add(new THREE.AmbientLight("#ffffff", 1.5));
-    function addChip(x: number, z: number, name: string) {
-      const chip = new THREE.Mesh(
-        new THREE.BoxGeometry(0.5, 0.1, 0.5),
-        new THREE.MeshStandardMaterial({ color: "#C4586B" }),
-      );
-      chip.position.set(x, 0.075, z);
-      const side = chip.material;
-      const top = new THREE.MeshStandardMaterial({ map: makeLabel(name) });
-      chip.material = [side, side, top, side, side, side] as any;
-      box.add(chip);
-      return chip;
-    }
+  <g opacity=".65">
+    <rect x="1000" y="100" width="110" height="110" fill="url(#circuit-dots)" />
 
-    function makeLabel(text: string) {
-      const canvas = document.createElement("canvas");
-      canvas.width = 256;
-      canvas.height = 256;
-      const ctx = canvas.getContext("2d")!;
+    <rect x="100" y="650" width="110" height="110" fill="url(#circuit-dots)" />
+  </g>
 
-      ctx.fillStyle = "#C4586B";
-      ctx.fillRect(0, 0, 256, 256);
-      ctx.fillStyle = "#FAF6F2";
-      ctx.font = "bold 60px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(text, 128, 128);
+  <!-- Decorative sparkles -->
+  <g fill="#D98A9E">
+    <path d="M800 160 Q806 190 836 196 Q806 202 800 232 Q794 202 764 196 Q794 190 800 160Z" />
+    <path d="M1250 580 Q1255 605 1280 610 Q1255 615 1250 640 Q1245 615 1220 610 Q1245 605 1250 580Z" />
+    <path d="M400 740 Q404 760 424 764 Q404 768 400 788 Q396 768 376 764 Q396 760 400 740Z" />
+  </g>
+</svg>
 
-      const texture = new THREE.CanvasTexture(canvas);
-      texture.colorSpace = THREE.SRGBColorSpace;
-      return texture;
-    }
-
-    addChip(-0.9, 0, "Projects").userData.url = "/zipporah-portfolio/projects";
-    addChip(0, 0.5, "Devlog").userData.url = "/zipporah-portfolio/devlog";
-    addChip(1.075, 0, "Docs").userData.url = "/zipporah-portfolio/docs";
-
-    const lamp = new THREE.DirectionalLight("#ffffff", 2);
-    lamp.position.set(2, 3, 4);
-    scene.add(lamp);
-    box.rotation.x = 0.8;
-    let mouseX = 0;
-    let mouseY = 0;
-
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    window.addEventListener("pointermove", (event) => {
-      if (!calm) {
-        mouseX = event.clientX / window.innerWidth - 0.5;
-        mouseY = event.clientY / window.innerHeight - 0.5;
-      }
-    });
-    const raycaster = new THREE.Raycaster();
-    const pointer = new THREE.Vector2();
-
-    renderer.domElement.addEventListener("click", (event) => {
-      const area = renderer.domElement.getBoundingClientRect();
-      pointer.x = ((event.clientX - area.left) / area.width) * 2 - 1;
-      pointer.y = -((event.clientY - area.top) / area.height) * 2 + 1;
-
-      raycaster.setFromCamera(pointer, camera);
-      const hit = raycaster.intersectObjects(box.children)[0];
-
-      if (hit) {
-        window.location.href = hit.object.userData.url;
-      }
-    });
-
-    renderer.domElement.addEventListener("pointermove", (event) => {
-      const area = renderer.domElement.getBoundingClientRect();
-
-      pointer.x = ((event.clientX - area.left) / area.width) * 2 - 1;
-      pointer.y = -((event.clientY - area.top) / area.height) * 2 + 1;
-
-      raycaster.setFromCamera(pointer, camera);
-
-      const hit = raycaster.intersectObjects(box.children)[0];
-
-      if (hit) {
-        renderer.domElement.style.cursor = "pointer";
-      } else {
-        renderer.domElement.style.cursor = "default";
-      }
-    });
-    function resize() {
-      const newWidth = holder!.clientWidth;
-
-      camera.aspect = newWidth / height;
-      camera.position.z = newWidth < 500 ? 5 : 4;
-      camera.updateProjectionMatrix();
-
-      renderer.setSize(newWidth, height);
-    }
-    resize();
-    window.addEventListener("resize", resize);
-    renderer.setAnimationLoop(() => {
-      box.rotation.x = mouseY + 0.8;
-      box.rotation.y = mouseX;
-      renderer.render(scene, camera);
-    });
+<style>
+  .circuit-board {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.45;
+    pointer-events: none;
+    z-index: 0;
   }
-</script>
+</style>
