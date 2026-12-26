@@ -10,20 +10,22 @@ const base = "/zipporah-portfolio";
     <CircuitBoard />
 
     <div class="hero-text">
-      <p class="label">Zipporah Akande</p>
+      <p class="label reveal-mask"><span>Zipporah Akande</span></p>
 
-      <h1>
-        I build physical things that
-        <span class="heading-highlight">run code.</span>
+      <h1 class="reveal-mask">
+        <span>
+          I build physical things that
+          <span class="heading-highlight">run code.</span>
+        </span>
       </h1>
 
-      <p>
+      <p class="hero-copy reveal-fade">
         I design and program embedded and IoT devices, working across both
         hardware and software. This is where I share what I build, what breaks
         and what I learn along the way.
       </p>
 
-      <div class="links">
+      <div class="links reveal-fade">
         <a href={`${base}/projects`} class="button primary">
           Explore my work <span>↗</span>
         </a>
@@ -48,7 +50,7 @@ const base = "/zipporah-portfolio";
       </div>
     </div>
 
-    <div class="hero-img">
+    <div class="hero-img reveal-fade">
       <img
         width="280"
         src="/zipporah-portfolio/profile.jpg"
@@ -70,7 +72,7 @@ const base = "/zipporah-portfolio";
       </div>
     </div>
 
-    <div class="system-status">
+    <div class="system-status reveal-fade">
       <span class="status-dot"></span>
       <div>
         <small>SYSTEM STATUS</small>
@@ -78,16 +80,21 @@ const base = "/zipporah-portfolio";
       </div>
     </div>
   </section>
+
   <section class="motherboard-section">
     <div class="motherboard-intro">
-      <p class="section-label">02 / HARDWARE ARCHITECTURE</p>
+      <p class="section-label reveal-mask">
+        <span>02 / HARDWARE ARCHITECTURE</span>
+      </p>
 
-      <h2>
-        Engineering,
-        <span>in layers.</span>
+      <h2 class="reveal-mask">
+        <span>
+          Engineering,
+          <span>in layers.</span>
+        </span>
       </h2>
 
-      <p>
+      <p class="reveal-fade">
         Every component has a purpose. Every connection tells a story. Explore
         the architecture behind the hardware.
       </p>
@@ -95,62 +102,189 @@ const base = "/zipporah-portfolio";
 
     <ThreeD />
   </section>
+
   <section class="focus">
-  <div class="focus-header">
-    <div>
-      <p class="section-label">03 / WORKBENCH LOG</p>
-      <h2>Current focus</h2>
+    <div class="focus-header">
+      <div>
+        <p class="section-label reveal-mask">
+          <span>03 / WORKBENCH LOG</span>
+        </p>
+        <h2 class="reveal-mask">
+          <span>Current focus</span>
+        </h2>
+      </div>
+      <span class="focus-badge">
+        <span class="status-dot"></span> ACTIVE
+      </span>
     </div>
-    <span class="focus-badge">
-      <span class="status-dot"></span> ACTIVE
-    </span>
-  </div>
 
-  <ul class="cards">
-    <li>
-      <div class="card-top">
-        <span class="card-index">01</span>
-        <span class="card-tag">HARDWARE</span>
-      </div>
-      <h3>Building an ESP32 sensor node</h3>
-      <p>Wiring up sensors, testing power draw, and validating readings.</p>
-      <div class="progress-wrap">
-        <span class="progress-label">IN PROGRESS</span>
-        <div class="progress-bar"><span style="width: 65%"></span></div>
-      </div>
-    </li>
+    <ul class="cards">
+      <li class="focus-card">
+        <div class="card-top">
+          <span class="card-index">01</span>
+          <span class="card-tag">HARDWARE</span>
+        </div>
+        <h3>Building an ESP32 sensor node</h3>
+        <p>Wiring up sensors, testing power draw, and validating readings.</p>
+        <div class="progress-wrap">
+          <span class="progress-label">IN PROGRESS</span>
+          <div class="progress-bar">
+            <span class="progress-fill" data-width="65%" style="width: 0%"></span>
+          </div>
+        </div>
+      </li>
 
-    <li>
-      <div class="card-top">
-        <span class="card-index">02</span>
-        <span class="card-tag">FIRMWARE</span>
-      </div>
-      <h3>Learning low-power firmware</h3>
-      <p>Exploring deep-sleep cycles, wake sources, and battery optimization.</p>
-      <div class="progress-wrap">
-        <span class="progress-label">EXPLORING</span>
-        <div class="progress-bar"><span style="width: 40%"></span></div>
-      </div>
-    </li>
+      <li class="focus-card">
+        <div class="card-top">
+          <span class="card-index">02</span>
+          <span class="card-tag">FIRMWARE</span>
+        </div>
+        <h3>Learning low-power firmware</h3>
+        <p>Exploring deep-sleep cycles, wake sources, and battery optimization.</p>
+        <div class="progress-wrap">
+          <span class="progress-label">EXPLORING</span>
+          <div class="progress-bar">
+            <span class="progress-fill" data-width="40%" style="width: 0%"></span>
+          </div>
+        </div>
+      </li>
 
-    <li>
-      <div class="card-top">
-        <span class="card-index">03</span>
-        <span class="card-tag">PCB DESIGN</span>
-      </div>
-      <h3>Documenting my first PCB design</h3>
-      <p>Capturing schematic notes, footprint choices, and layout lessons.</p>
-      <div class="progress-wrap">
-        <span class="progress-label">DOCUMENTING</span>
-        <div class="progress-bar"><span style="width: 55%"></span></div>
-      </div>
-    </li>
-  </ul>
-</section>
-
+      <li class="focus-card">
+        <div class="card-top">
+          <span class="card-index">03</span>
+          <span class="card-tag">PCB DESIGN</span>
+        </div>
+        <h3>Documenting my first PCB design</h3>
+        <p>Capturing schematic notes, footprint choices, and layout lessons.</p>
+        <div class="progress-wrap">
+          <span class="progress-label">DOCUMENTING</span>
+          <div class="progress-bar">
+            <span class="progress-fill" data-width="55%" style="width: 0%"></span>
+          </div>
+        </div>
+      </li>
+    </ul>
+  </section>
 </BaseLayout>
 
+<script>
+  import { gsap } from "gsap";
+  import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function initPageMotion() {
+    if (calm) {
+      gsap.set(".reveal-mask > span, .reveal-fade, .focus-card", {
+        opacity: 1,
+        y: 0,
+        clearProps: "transform",
+      });
+      document.querySelectorAll<HTMLElement>(".progress-fill").forEach((bar) => {
+        const target = bar.dataset.width;
+        if (target) bar.style.width = target;
+      });
+      return;
+    }
+
+    // Hero entrance
+    gsap.from(".hero .reveal-mask > span", {
+      yPercent: 115,
+      opacity: 0,
+      duration: 0.85,
+      stagger: 0.12,
+      ease: "power3.out",
+      clearProps: "transform",
+    });
+
+    gsap.from(".hero .reveal-fade", {
+      y: 22,
+      opacity: 0,
+      duration: 0.75,
+      stagger: 0.1,
+      delay: 0.2,
+      ease: "power2.out",
+      clearProps: "transform",
+    });
+
+    // Section masked reveals on scroll
+    gsap.utils.toArray<HTMLElement>("section:not(.hero) .reveal-mask > span").forEach((el) => {
+      gsap.from(el, {
+        yPercent: 115,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 88%",
+          once: true,
+        },
+      });
+    });
+
+    gsap.utils.toArray<HTMLElement>("section:not(.hero) .reveal-fade").forEach((el) => {
+      gsap.from(el, {
+        y: 20,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power2.out",
+        clearProps: "transform",
+        scrollTrigger: {
+          trigger: el,
+          start: "top 88%",
+          once: true,
+        },
+      });
+    });
+
+    // Workbench cards stagger + progress bar fill
+    gsap.from(".focus-card", {
+      y: 28,
+      opacity: 0,
+      duration: 0.65,
+      stagger: 0.14,
+      ease: "power2.out",
+      clearProps: "transform",
+      scrollTrigger: {
+        trigger: ".focus .cards",
+        start: "top 85%",
+        once: true,
+      },
+    });
+
+    document.querySelectorAll<HTMLElement>(".progress-fill").forEach((bar) => {
+      const target = bar.dataset.width ?? "0%";
+      gsap.to(bar, {
+        width: target,
+        duration: 0.9,
+        delay: 0.25,
+        ease: "power2.out",
+        scrollTrigger: {
+          trigger: ".focus .cards",
+          start: "top 85%",
+          once: true,
+        },
+      });
+    });
+  }
+
+  initPageMotion();
+  document.addEventListener("astro:after-swap", initPageMotion);
+</script>
+
 <style>
+  /* MASKED TEXT REVEAL */
+  .reveal-mask {
+    overflow: hidden;
+  }
+
+  .reveal-mask > span {
+    display: inline-block;
+  }
+
   /* HERO */
   .hero {
     display: flex;
@@ -396,193 +530,141 @@ const base = "/zipporah-portfolio";
     }
   }
 
- /* CURRENT FOCUS */
-.focus {
-  position: relative;
-  max-width: 64rem;
-  margin: 40px auto 90px;
-  padding: 36px 28px;
-  border: 1.5px solid var(--color-grounding);
-  border-radius: 8px;
-  background: var(--color-cream);
-  box-shadow: 6px 6px 0 var(--color-accent);
-}
-
-.focus-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-  padding-bottom: 20px;
-  margin-bottom: 26px;
-  border-bottom: 1px dashed color-mix(in srgb, var(--color-grounding) 30%, transparent);
-}
-
-.focus-header h2 {
-  margin: 6px 0 0;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  line-height: 1.1;
-}
-
-.focus-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
-  border: 1px solid var(--color-grounding);
-  border-radius: 999px;
-  background: var(--color-surface);
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 1px;
-  color: #26965c;
-  font-weight: bold;
-}
-
-.focus .cards {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-}
-
-.focus .cards li {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 18px;
-  background: var(--color-surface);
-  border: 1.5px solid var(--color-grounding);
-  border-radius: 6px;
-  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-}
-
-.focus .cards li:hover {
-  transform: translate(-3px, -3px);
-  border-color: var(--color-accent);
-  box-shadow: 4px 4px 0 var(--color-accent);
-}
-
-.card-top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 1px;
-}
-
-.card-index {
-  font-weight: bold;
-  color: var(--color-accent);
-}
-
-.card-tag {
-  padding: 2px 7px;
-  border: 1px solid color-mix(in srgb, var(--color-grounding) 35%, transparent);
-  border-radius: 4px;
-  background: var(--color-cream);
-  color: var(--color-text);
-  opacity: 0.85;
-}
-
-.focus .cards h3 {
-  margin: 2px 0 0;
-  font-size: 1.05rem;
-  line-height: 1.3;
-}
-
-.focus .cards p {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  opacity: 0.78;
-}
-
-.progress-wrap {
-  margin-top: auto;
-  padding-top: 12px;
-}
-
-.progress-label {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 1px;
-  opacity: 0.65;
-  margin-bottom: 6px;
-}
-
-.progress-bar {
-  width: 100%;
-  height: 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-grounding) 12%, transparent);
-  overflow: hidden;
-}
-
-.progress-bar span {
-  display: block;
-  height: 100%;
-  background: var(--color-accent);
-  border-radius: inherit;
-}
-
-/* Mobile breakpoint update */
-@media (max-width: 768px) {
+  /* CURRENT FOCUS */
   .focus {
-    margin: 40px 12px 70px;
-    padding: 24px 18px;
+    position: relative;
+    max-width: 64rem;
+    margin: 40px auto 90px;
+    padding: 36px 28px;
+    border: 1.5px solid var(--color-grounding);
+    border-radius: 8px;
+    background: var(--color-cream);
+    box-shadow: 6px 6px 0 var(--color-accent);
   }
 
   .focus-header {
-    flex-direction: column;
-    align-items: flex-start;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    padding-bottom: 20px;
+    margin-bottom: 26px;
+    border-bottom: 1px dashed color-mix(in srgb, var(--color-grounding) 30%, transparent);
+  }
+
+  .focus-header h2 {
+    margin: 6px 0 0;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.1;
+  }
+
+  .focus-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid var(--color-grounding);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    color: #26965c;
+    font-weight: bold;
   }
 
   .focus .cards {
-    grid-template-columns: 1fr;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
   }
-}
 
-
-  /* MOBILE */
-  @media (max-width: 768px) {
-    .hero {
-      flex-direction: column;
-      gap: 40px;
-      padding-top: 100px;
-    }
-
-    .hero-text h1 {
-      font-size: 2.2rem;
-    }
-
-    .hero-img {
-      margin-bottom: 35px;
-    }
-
-    .hero-img img {
-      width: 220px;
-    }
-
-    .tech-card {
-      right: -15px;
-      bottom: -15px;
-    }
-
-    .system-status {
-      top: 15px;
-      right: 15px;
-      padding: 10px 14px;
-    }
-
-    .focus {
-      margin: 40px 12px;
-    }
+  .focus .cards li {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 18px;
+    background: var(--color-surface);
+    border: 1.5px solid var(--color-grounding);
+    border-radius: 6px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
   }
+
+  .focus .cards li:hover {
+    transform: translate(-3px, -3px);
+    border-color: var(--color-accent);
+    box-shadow: 4px 4px 0 var(--color-accent);
+  }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+  }
+
+  .card-index {
+    font-weight: bold;
+    color: var(--color-accent);
+  }
+
+  .card-tag {
+    padding: 2px 7px;
+    border: 1px solid color-mix(in srgb, var(--color-grounding) 35%, transparent);
+    border-radius: 4px;
+    background: var(--color-cream);
+    color: var(--color-text);
+    opacity: 0.85;
+  }
+
+  .focus .cards h3 {
+    margin: 2px 0 0;
+    font-size: 1.05rem;
+    line-height: 1.3;
+  }
+
+  .focus .cards p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    opacity: 0.78;
+  }
+
+  .progress-wrap {
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  .progress-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 1px;
+    opacity: 0.65;
+    margin-bottom: 6px;
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-grounding) 12%, transparent);
+    overflow: hidden;
+  }
+
+  .progress-bar span {
+    display: block;
+    height: 100%;
+    background: var(--color-accent);
+    border-radius: inherit;
+  }
+
+  /* MOTHERBOARD SECTION */
   .motherboard-section {
     position: relative;
     padding: 100px 20px 80px;
@@ -616,6 +698,52 @@ const base = "/zipporah-portfolio";
     margin: 0 auto;
     line-height: 1.7;
     opacity: 0.75;
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    .hero {
+      flex-direction: column;
+      gap: 40px;
+      padding-top: 100px;
+    }
+
+    .hero-text h1 {
+      font-size: 2.2rem;
+    }
+
+    .hero-img {
+      margin-bottom: 35px;
+    }
+
+    .hero-img img {
+      width: 220px;
+    }
+
+    .tech-card {
+      right: -15px;
+      bottom: -15px;
+    }
+
+    .system-status {
+      top: 15px;
+      right: 15px;
+      padding: 10px 14px;
+    }
+
+    .focus {
+      margin: 40px 12px 70px;
+      padding: 24px 18px;
+    }
+
+    .focus-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .focus .cards {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
