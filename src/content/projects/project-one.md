@@ -2,6 +2,7 @@
 title: My first project
 summary: I built my first project today
 stack: [Arduino, C++]
+repo: https://github.com/intrusion26/gitmasterclass
 ---
 
 ## The goal

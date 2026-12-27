@@ -1,23 +1,36 @@
-    ---
-    import { getCollection, render } from 'astro:content';
-    import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
 
-    export async function getStaticPaths() {
-    const projects = await getCollection('projects');
-    return projects.map((project) => ({
-        params: { id: project.id },
-        props: { project },
-    }));
-    }
+export async function getStaticPaths() {
+  const projects = await getCollection("projects");
+  return projects.map((project) => ({
+    params: { id: project.id },
+    props: { project },
+  }));
+}
 
-    const { project } = Astro.props;
-    const { Content } = await render(project);
-    ---
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
 <BaseLayout title={`${project.data.title} | Zipporah Akande`}>
   <article class="reading">
-    <a class="back-link" href="/zipporah-portfolio/projects">← Back to Projects</a>
+    <a class="back-link" href="/zipporah-portfolio/projects">
+      ← Back to Projects
+    </a>
     <h1>{project.data.title}</h1>
     <p class="reading-summary">{project.data.summary}</p>
+      {project.data.repo && (
+        <a
+        class="repo-link"
+        href={project.data.repo} 
+        target="_blank"
+        rel="noopener noreferrer"
+        >
+          View the code <span>↗</span>
+        </a>
+      )}
     <ul class="stack-list">
       {project.data.stack.map((stack) => (
         <li>{stack}</li>

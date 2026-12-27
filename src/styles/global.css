@@ -54,9 +54,6 @@ h1, h2 {
 	font-family: var(--font-display);
 }
 
-main{
-  padding: 5px;
-}
 
 
 :where(ul.cards){
@@ -131,7 +128,7 @@ main{
   gap: 8px;
   list-style: none;
   padding: 0;
-  margin: -8px 0 26px;
+  margin: 16px 0 26px;
 }
 
 .reading .stack-list li {
@@ -251,6 +248,40 @@ main{
   margin: 1.25rem 0;
   display: block;
 }
+
+.reading .repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  border: 1.5px solid var(--color-grounding);
+  border-radius: 6px;
+  background: var(--color-grounding);
+  color: var(--color-cream);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 var(--color-accent);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.reading .repo-link:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #faf6f2;
+  box-shadow: 5px 5px 0 var(--color-grounding);
+}
+
+.reading .repo-link span {
+  transition: transform 0.2s ease;
+}
+
+.reading .repo-link:hover span {
+  transform: translate(2px, -2px);
+}
+
 
 /* Mobile spacing */
 @media (max-width: 640px) {
