@@ -13,10 +13,11 @@
     const { doc } = Astro.props;
     const { Content } = await render(doc);
     ---
-<BaseLayout title={`${doc.data.title} | Zipporah Akande`}>        <a href="/zipporah-portfolio/docs">Back to docs</a>
-        <br />
-        <h1>{doc.data.title}</h1>
-        <p>{doc.data.summary}</p>
-      
-        <Content />
+<BaseLayout title={`${doc.data.title} | Zipporah Akande`}>
+  <article class="reading">
+    <a class="back-link" href="/zipporah-portfolio/docs">← Back to Docs</a>
+    <h1>{doc.data.title}</h1>
+    <p class="reading-summary">{doc.data.summary}</p>
+    <Content />
+  </article>
 </BaseLayout>

@@ -20,7 +20,6 @@ const isActive = (href: string) =>
         />
         <span class="logo-text">
           <span id="name">Zipporah Akande</span>
-          <!-- <span id="tagline">Build &bull; Learn &bull; Document</span> -->
         </span>
       </a>
       <button class="menu-icon" aria-label="Menu" aria-expanded="false">
@@ -134,10 +133,15 @@ const isActive = (href: string) =>
       <div class="extras">
         <ul class="socials">
           <li>
-            <a href="https://github.com/intrusion26" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <a
+              href="https://github.com/intrusion26"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+            >
               <svg
-                width="28"
-                height="28"
+                width="24"
+                height="24"
                 viewBox="0 0 16 16"
                 fill="currentColor"
                 class="bi bi-github"
@@ -148,10 +152,15 @@ const isActive = (href: string) =>
             </a>
           </li>
           <li>
-            <a href="http://www.linkedin.com/in/zipporah-akande-25748233a" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <a
+              href="https://www.linkedin.com/in/zipporah-akande-25748233a"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+            >
               <svg
-                width="28"
-                height="28"
+                width="24"
+                height="24"
                 viewBox="0 0 16 16"
                 fill="currentColor"
                 class="bi bi-linkedin"
@@ -200,6 +209,7 @@ const isActive = (href: string) =>
     z-index: 10;
     padding: 12px 20px;
   }
+
   .container {
     background: var(--color-surface)
       url("/zipporah-portfolio/circuit-pattern.svg") center / cover no-repeat;
@@ -210,11 +220,15 @@ const isActive = (href: string) =>
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+    box-shadow: 0 6px 20px
+      color-mix(in srgb, var(--color-grounding) 12%, transparent);
   }
+
   a {
     color: var(--color-text);
     text-decoration: none;
   }
+
   ul {
     list-style: none;
     margin: 0;
@@ -225,21 +239,24 @@ const isActive = (href: string) =>
     display: flex;
     align-items: center;
     gap: 10px;
+    transition: transform 0.2s ease;
   }
+
+  .logo:hover {
+    transform: translateY(-1px);
+  }
+
   .logo-text {
     display: flex;
     flex-direction: column;
     border-left: 2px solid var(--color-accent);
     padding-left: 10px;
   }
+
   #name {
     font-family: var(--font-display);
     font-weight: bold;
     font-size: 1.25rem;
-  }
-  #tagline {
-    font-size: 0.75rem;
-    font-style: italic;
   }
 
   .menu {
@@ -249,11 +266,13 @@ const isActive = (href: string) =>
     justify-content: space-between;
     gap: 20px;
   }
+
   .links {
     display: flex;
     gap: 8px;
     margin: 0 auto;
   }
+
   .pill {
     display: flex;
     align-items: center;
@@ -261,13 +280,19 @@ const isActive = (href: string) =>
     padding: 8px 14px;
     border-radius: 14px;
     transition:
-      background-color 0.3s,
-      color 0.3s;
+      background-color 0.25s ease,
+      color 0.25s ease,
+      transform 0.2s ease;
   }
+
   .pill:hover,
   .pill.active {
     background: var(--color-accent);
     color: #faf6f2;
+  }
+
+  .pill:hover {
+    transform: translateY(-1px);
   }
 
   .extras,
@@ -276,21 +301,37 @@ const isActive = (href: string) =>
     align-items: center;
     gap: 12px;
   }
+
   .socials {
     padding-right: 16px;
     border-right: 2px solid var(--color-accent);
   }
+
   .socials a {
     display: flex;
-    padding: 5px;
+    padding: 6px;
     border: 2px solid var(--color-accent);
-    border-radius: 6px;
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-cream) 45%, transparent);
+    transition:
+      transform 0.2s ease,
+      background-color 0.25s ease,
+      color 0.25s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .socials a:hover {
+    transform: translateY(-2px);
+    background: var(--color-accent);
+    color: #faf6f2;
+    box-shadow: 2px 2px 0 var(--color-grounding);
   }
 
   button {
     cursor: pointer;
     color: var(--color-text);
   }
+
   .theme-toggle {
     display: flex;
     gap: 2px;
@@ -298,17 +339,31 @@ const isActive = (href: string) =>
     border: 2px solid var(--color-grounding);
     border-radius: 20px;
     background: var(--color-cream);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
   }
+
+  .theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 2px 2px 0 var(--color-accent);
+  }
+
   .theme-toggle span {
     display: flex;
     padding: 4px;
     border-radius: 50%;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
   }
+
   .sun,
   :global(html[data-theme="dark"]) .moon {
     background: var(--color-accent);
     color: #faf6f2;
   }
+
   :global(html[data-theme="dark"]) .sun {
     background: none;
     color: var(--color-text);
@@ -320,10 +375,12 @@ const isActive = (href: string) =>
     border: none;
     padding: 4px;
   }
+
   .menu-icon .bi-x-lg,
   .menu-icon.open .bi-list {
     display: none;
   }
+
   .menu-icon.open .bi-x-lg {
     display: block;
   }
@@ -333,38 +390,47 @@ const isActive = (href: string) =>
     nav {
       padding: 8px 10px;
     }
+
     .container {
       flex-direction: column;
       align-items: stretch;
       gap: 0;
       padding: 10px 14px;
     }
+
     .top {
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+
     .menu-icon {
       display: block;
     }
+
     .menu {
       display: none;
     }
+
     .menu.open {
       display: flex;
       flex-direction: column;
       align-items: stretch;
       padding-top: 14px;
     }
+
     .links {
       flex-direction: column;
       margin: 0;
     }
+
     .extras {
       justify-content: space-between;
       border-top: 2px solid var(--color-accent);
       padding-top: 12px;
+      margin-top: 8px;
     }
+
     .socials {
       border: none;
       padding: 0;
@@ -373,21 +439,30 @@ const isActive = (href: string) =>
 </style>
 
 <script>
-  const menuButton = document.querySelector(".menu-icon");
-  const menu = document.querySelector(".menu");
+  function initNav() {
+    const menuButton = document.querySelector(".menu-icon");
+    const menu = document.querySelector(".menu");
 
-  menuButton?.addEventListener("click", () => {
-    const open = menuButton.classList.toggle("open");
-    menu?.classList.toggle("open");
-    menuButton.setAttribute("aria-expanded", String(open));
-  });
+    if (menuButton && menu) {
+      menuButton.addEventListener("click", () => {
+        const open = menuButton.classList.toggle("open");
+        menu.classList.toggle("open");
+        menuButton.setAttribute("aria-expanded", String(open));
+      });
+    }
 
-  const themeButton = document.querySelector(".theme-toggle");
+    const themeButton = document.querySelector(".theme-toggle");
 
-  themeButton?.addEventListener("click", () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "dark" ? "light" : "dark";
-    root.dataset.theme = next;
-    localStorage.setItem("theme", next);
-  });
+    if (themeButton) {
+      themeButton.addEventListener("click", () => {
+        const root = document.documentElement;
+        const next = root.dataset.theme === "dark" ? "light" : "dark";
+        root.dataset.theme = next;
+        localStorage.setItem("theme", next);
+      });
+    }
+  }
+
+  initNav();
+  document.addEventListener("astro:after-swap", initNav);
 </script>
