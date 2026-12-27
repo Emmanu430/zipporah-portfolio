@@ -17,6 +17,7 @@ const projects = defineCollection({
         summary: z.string(),
         stack: z.array(z.string()),
         repo: z.url().optional(),
+        img: z.string().optional(),
         
     }),
 });
