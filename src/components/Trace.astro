@@ -1,0 +1,39 @@
+<div class="trace" aria-hidden="true"></div>
+
+<style>
+  .trace {
+    height: 2px;
+    background-color: var(--color-grounding);
+    max-width: 60rem;
+    margin: 40px auto;
+    padding-inline: 8px;
+    position: relative;
+  }
+
+  .trace::before,
+  .trace::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 10px;
+    width: 10px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    border: 3px solid var(--color-grounding);
+  }
+
+  .trace::before {
+    left: 0;
+  }
+
+  .trace::after {
+    right: 0;
+  }
+
+  @media (max-width: 640px) {
+    .trace {
+      margin: 28px 16px;
+    }
+  }
+</style>
