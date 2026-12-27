@@ -4,6 +4,7 @@ summary: I built my first project today
 stack: [Arduino, C++]
 repo: https://github.com/intrusion26/gitmasterclass
 img: /zipporah-portfolio/images.jpg
+gallery: [/zipporah-portfolio/images.jpg, /zipporah-portfolio/images.jpg, /zipporah-portfolio/images.jpg]
 ---
 
 ## The goal

@@ -42,5 +42,22 @@ const { Content } = await render(project);
       ))}
     </ul>
     <Content />
+       {
+      project.data.gallery && project.data.gallery.length > 0 && (
+        <>
+          <h2>Media gallery</h2>
+          <div class="gallery">
+            {project.data.gallery.map((photo, index) => (
+              <img
+                src={photo}
+                alt={`${project.data.title} hardware photo ${index + 1}`}
+                loading="lazy"
+              />
+            ))}
+          </div>
+        </>
+      )
+    }
+
   </article>
 </BaseLayout>
