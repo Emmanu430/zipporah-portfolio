@@ -1,0 +1,22 @@
+    ---
+    import { getCollection, render } from 'astro:content';
+    import BaseLayout from '../../layouts/BaseLayout.astro';
+
+    export async function getStaticPaths() {
+    const docs = await getCollection('docs');
+    return docs.map((doc) => ({
+        params: { id: doc.id },
+        props: { doc },
+    }));
+    }
+
+    const { doc } = Astro.props;
+    const { Content } = await render(doc);
+    ---
+<BaseLayout title={`${doc.data.title} | Zipporah Akande`}>        <a href="/zipporah-portfolio/docs">Back to docs</a>
+        <br />
+        <h1>{doc.data.title}</h1>
+        <p>{doc.data.summary}</p>
+      
+        <Content />
+</BaseLayout>
