@@ -7,7 +7,9 @@ const { Content } = await render(post);
 
 <article>
   <h2>{post.data.title}</h2>
-  <p class="log-card-meta">{post.data.date.toDateString()}</p>
+<time class="log-card-meta" datetime={post.data.date.toISOString()}>
+  {post.data.date.toDateString()}
+</time>
   <Content />
 </article>
 
@@ -54,4 +56,5 @@ const { Content } = await render(post);
     font-family: var(--font-mono);
     font-size: 0.72rem;
   }
+  
 </style>
