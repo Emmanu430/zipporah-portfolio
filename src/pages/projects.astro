@@ -2,24 +2,28 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import ProjectEntry from "../components/ProjectEntry.astro";
+
 const projects = await getCollection("projects");
 ---
-<BaseLayout title="Projects | Zipporah Akande" id="projects">	<h1>Projects</h1>
-	<ul class="cards">
-		{projects.map((project) => (
-			<li>
-		<ProjectEntry project={project} />
-			</li>
-		))}
-	</ul>
+
+<BaseLayout title="Projects | Zipporah Akande" id="projects">
+  <span class="page-tag">// BUILD LOGS</span>
+  <h1>Projects</h1>
+  <ul class="cards">
+    {projects.map((project) => (
+      <li>
+        <ProjectEntry project={project} />
+      </li>
+    ))}
+  </ul>
 </BaseLayout>
 
 <style>
-li {
-	transition: transform 0.2s;
-}
+  li {
+    transition: transform 0.2s ease;
+  }
 
-li:hover {
-	transform: translateY(-4px);
-}
-    </style>
+  li:hover {
+    transform: translateY(-4px);
+  }
+</style>

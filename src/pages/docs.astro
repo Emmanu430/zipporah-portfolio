@@ -2,24 +2,28 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import { getCollection } from "astro:content";
 import DocsEntry from "../components/DocsEntry.astro";
-const docs = await getCollection("docs")
----
-<BaseLayout title="Document | Zipporah Akande">	
-	<h1>Documentation</h1>
-	<ul class="cards">
-		{docs.map((doc)=>(
-			<li>
-				<DocsEntry doc={doc}/>
-			</li>
-		))}
-	</ul>
-</BaseLayout>
-<style>
-li {
-	transition: transform 0.2s;
-}
 
-li:hover {
-	transform: translateY(-4px);
-}
-    </style>
+const docs = await getCollection("docs");
+---
+
+<BaseLayout title="Docs | Zipporah Akande">
+  <span class="page-tag">// REFERENCE & NOTES</span>
+  <h1>Documentation</h1>
+  <ul class="cards">
+    {docs.map((doc) => (
+      <li>
+        <DocsEntry doc={doc} />
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
+
+<style>
+  li {
+    transition: transform 0.2s ease;
+  }
+
+  li:hover {
+    transform: translateY(-4px);
+  }
+</style>

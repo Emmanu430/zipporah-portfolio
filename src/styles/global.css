@@ -64,6 +64,92 @@ h1, h2 {
   flex-direction: column;
   gap: 10px;
 }
+
+/* ==========================================
+   INDEX PAGES (/projects, /devlog, /docs)
+   ========================================== */
+
+.page-header {
+  max-width: 72ch;
+  margin: 28px auto 18px;
+  padding: 0 8px;
+}
+
+.page-tag {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.page-header h1 {
+  margin: 0 0 6px;
+  font-size: clamp(1.8rem, 3.5vw, 2.35rem);
+}
+
+.page-header p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.index-list {
+  max-width: 72ch;
+  margin: 0 auto 56px;
+  padding: 0 8px;
+}
+
+.log-card {
+  background: var(--color-cream);
+  border: 1.5px solid var(--color-grounding);
+  border-radius: 8px;
+  padding: 18px 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.log-card:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--color-accent);
+  box-shadow: 4px 4px 0 var(--color-accent);
+}
+
+.log-card a {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+.log-card-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.log-card-meta {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.log-card-summary {
+  margin: 0;
+  line-height: 1.55;
+  opacity: 0.88;
+}
+
 /* ==========================================
    READING / MARKDOWN PAGES (DOCS & PROJECTS)
    ========================================== */
